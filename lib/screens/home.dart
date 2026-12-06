@@ -338,9 +338,9 @@ class _HomeScreenState extends State<HomeScreen>
                           : (isIOS
                               ? l10n(config).hsBroadcastTutorialFix
                               : '${l10n(config).hsBroadcastTutorialFix}\n\n${l10n(config).hsBroadcastTutorialAndroid}'),
-                      acceptMessage: '1/4\t>>',
-                      acceptSemantics: l10n(config).hsOneOfFour,
-                      onAccept: () {
+                      nextMessage: '1/4\t>>',
+                      nextSemantics: l10n(config).hsOneOfFour,
+                      onNext: () {
                         sosTutorial.hide();
                         settingsTutorial.show();
                       },
@@ -400,9 +400,9 @@ class _HomeScreenState extends State<HomeScreen>
                     contentSemantics: kIsWeb
                         ? l10n(config).hsSettingsTutorialWebFix
                         : l10n(config).hsSettingsTutorialFix,
-                    acceptMessage: '2/4\t>>',
-                    acceptSemantics: l10n(config).hsTwoOfFour,
-                    onAccept: () {
+                    nextMessage: '2/4\t>>',
+                    nextSemantics: l10n(config).hsTwoOfFour,
+                    onNext: () {
                       settingsTutorial.hide();
                       cameraTutorial.show();
                     },
@@ -500,9 +500,9 @@ class _HomeScreenState extends State<HomeScreen>
                           content: (kIsWeb || isIOS)
                               ? l10n(config).hsIOSVideoTutorial
                               : l10n(config).hsVideoTutorial,
-                          acceptMessage: '3/4\t>>',
-                          acceptSemantics: l10n(config).hsThreeOfFour,
-                          onAccept: () async {
+                          nextMessage: '3/4\t>>',
+                          nextSemantics: l10n(config).hsThreeOfFour,
+                          onNext: () async {
                             cameraTutorial.hide();
 
                             await showDialog(
