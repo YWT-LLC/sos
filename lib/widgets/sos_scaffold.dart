@@ -9,7 +9,7 @@ import 'package:open_ui/open_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SosScaffold extends StatelessWidget {
-  final EzCP config;
+  final EzProvider config;
   final Widget body;
   final List<Widget>? fabs;
   final bool isHome;
@@ -38,7 +38,7 @@ class SosScaffold extends StatelessWidget {
           fabs: <Widget>[
             EzUpdaterFAB(
               config,
-              appVersion: '3.1.1',
+              appVersion: '3.1.2',
               versionSource:
                   'https://raw.githubusercontent.com/YWT-LLC/sos/refs/heads/main/APP_VERSION',
               gPlay: ywt.sosGPlay,

@@ -41,6 +41,21 @@ final List<RouteBase> routes = <RouteBase>[
   ),
 ];
 
+final GoRouter _router = GoRouter(
+  navigatorKey: ezRootNav,
+  initialLocation: homePath,
+  errorBuilder: (_, __) => const ErrorScreen(),
+  routes: <RouteBase>[
+    GoRoute(
+      path: homePath,
+      name: homeName,
+      pageBuilder: (BuildContext pbc, GoRouterState pbs) =>
+          ezPageBuilder(configWatcher(pbc), pbc, pbs, const HomeScreen()),
+      routes: routes,
+    ),
+  ],
+);
+
 // Define the app //
 
 class SOS extends StatelessWidget {
@@ -57,21 +72,7 @@ class SOS extends StatelessWidget {
         locale: storedLocale,
         el10n: storedOUILang,
         appCache: SOSCache(storedLocale, storedLang),
-        routerConfig: GoRouter(
-          navigatorKey: ezRootNav,
-          initialLocation: homePath,
-          errorBuilder: (_, __) => const ErrorScreen(),
-          routes: <RouteBase>[
-            // Home
-            GoRoute(
-              path: homePath,
-              name: homeName,
-              pageBuilder: (BuildContext pbc, GoRouterState pbs) =>
-                  ezPageBuilder(configWatcher(pbc), pbc, pbs, const HomeScreen()),
-              routes: routes,
-            ),
-          ],
-        ),
+        routerConfig: _router,
       );
 }
 
@@ -81,7 +82,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations(<DeviceOrientation>[DeviceOrientation.portraitUp]);
 
-  EzCM.init(
+  EzManager.init(
     appName: 'InstaSOS',
     androidPackage: androidPackage,
     assetPaths: assetPaths,
@@ -90,11 +91,11 @@ void main() async {
     l10nFallback: await OUILang.delegate.load(americanEnglish),
     preferences: await SharedPreferencesWithCache.create(
       cacheOptions: SharedPreferencesWithCacheOptions(
-        allowList: allSOSKeys.keys.toSet(),
+        allowList: allSOSPairs.keys.toSet(),
       ),
     ),
     defaults: sosConfig,
-    neverReset: neverResetKeys,
+    neverReset: neverResetPairs.keys.toSet(),
   );
 
   // Run the app //
