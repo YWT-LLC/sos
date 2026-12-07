@@ -21,7 +21,7 @@ dependencies:
 
   # Community
   after_layout: ^1.2.0
-  permission_handler: ^13.1.0
+  permission_handler: ^13.1.1
   flutter_contacts: ^2.6.4
   gal: ^3.0.1
   geolocator: ^14.2.0
