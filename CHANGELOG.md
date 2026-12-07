@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.2] - 2026-12-07
+### Updated
+- Open UI
+
 ## [3.1.1] - 2026-11-17
 ### Added
 - New a11how footer
